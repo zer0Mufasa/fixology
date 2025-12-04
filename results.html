@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sample Diagnosis Results – Fixology</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --lavender-300: #B48FFF; --lavender-400: #8E75FF; --lavender-500: #6B59FF;
+            --cyan-glow: #6DF7FF;
+            --bg-primary: #07070A; --bg-secondary: #0D0D12; --bg-card: #18181F;
+            --text-primary: #FFFFFF; --text-secondary: #A0A0B0; --text-tertiary: #6B6B7B;
+            --border-subtle: rgba(255,255,255,0.06); --border-medium: rgba(255,255,255,0.1);
+            --gradient-lavender: linear-gradient(135deg, #B48FFF 0%, #8E75FF 50%, #6B59FF 100%);
+            --font-main: 'Inter', sans-serif;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: var(--font-main); background: var(--bg-primary); color: var(--text-primary); }
+
+        .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 1rem 2rem; background: rgba(7,7,10,0.9); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border-subtle); }
+        .nav-container { max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: 700; text-decoration: none; background: var(--gradient-lavender); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .btn { padding: 0.625rem 1.25rem; border-radius: 8px; font-size: 0.875rem; font-weight: 500; text-decoration: none; }
+        .btn-primary { background: var(--gradient-lavender); color: var(--text-primary); }
+        .btn-lg { padding: 0.875rem 1.75rem; font-size: 0.9375rem; }
+
+        .hero { padding: 8rem 2rem 3rem; text-align: center; }
+        .sample-badge { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.375rem 0.875rem; background: rgba(255,184,77,0.1); border: 1px solid rgba(255,184,77,0.3); border-radius: 100px; font-size: 0.8125rem; color: #FFB84D; margin-bottom: 1.5rem; }
+        .hero h1 { font-size: 2rem; font-weight: 700; letter-spacing: -1px; margin-bottom: 0.5rem; }
+        .hero p { color: var(--text-secondary); font-size: 1rem; }
+
+        .results-section { padding: 0 2rem 4rem; }
+        .results-container { max-width: 700px; margin: 0 auto; }
+
+        .result-card { background: var(--bg-card); border: 1px solid var(--border-medium); border-radius: 20px; overflow: hidden; margin-bottom: 1.5rem; }
+        .result-header { padding: 1.5rem; border-bottom: 1px solid var(--border-subtle); display: flex; align-items: center; gap: 1rem; }
+        .result-icon { width: 50px; height: 50px; background: var(--gradient-lavender); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
+        .result-header h2 { font-size: 1.25rem; font-weight: 600; }
+        .result-header span { font-size: 0.875rem; color: var(--text-tertiary); }
+        .result-body { padding: 1.5rem; }
+
+        .result-row { display: flex; justify-content: space-between; padding: 0.875rem 0; border-bottom: 1px solid var(--border-subtle); }
+        .result-row:last-child { border-bottom: none; }
+        .result-label { color: var(--text-tertiary); font-size: 0.9375rem; }
+        .result-value { font-weight: 500; font-size: 0.9375rem; text-align: right; }
+        .result-value.success { color: var(--cyan-glow); }
+        .result-value.warning { color: #FFB84D; }
+        .result-value.danger { color: #FF6B6B; }
+
+        .causes-list { list-style: none; }
+        .causes-list li { background: var(--bg-secondary); border-radius: 8px; padding: 1rem; margin-bottom: 0.75rem; }
+        .causes-list li:last-child { margin-bottom: 0; }
+        .cause-header { display: flex; justify-content: space-between; margin-bottom: 0.5rem; }
+        .cause-name { font-weight: 600; font-size: 0.9375rem; }
+        .cause-likelihood { font-size: 0.8125rem; color: var(--lavender-300); }
+        .cause-desc { font-size: 0.8125rem; color: var(--text-secondary); }
+
+        .tests-list { list-style: none; }
+        .tests-list li { display: flex; align-items: center; gap: 0.75rem; padding: 0.625rem 0; font-size: 0.9375rem; color: var(--text-secondary); }
+        .tests-list li::before { content: '→'; color: var(--lavender-400); }
+
+        .price-range { text-align: center; padding: 2rem; }
+        .price-value { font-size: 2.5rem; font-weight: 700; background: var(--gradient-lavender); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 0.5rem; }
+        .price-note { font-size: 0.875rem; color: var(--text-tertiary); }
+
+        .red-flags { background: rgba(255,107,107,0.05); border: 1px solid rgba(255,107,107,0.2); border-radius: 12px; padding: 1.25rem; margin-top: 1rem; }
+        .red-flags h4 { color: #FF6B6B; font-size: 0.9375rem; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem; }
+        .red-flags p { color: var(--text-secondary); font-size: 0.875rem; }
+
+        .cta-section { background: var(--bg-secondary); padding: 4rem 2rem; text-align: center; }
+        .cta-section h2 { font-size: 2rem; font-weight: 700; margin-bottom: 0.75rem; }
+        .cta-section p { color: var(--text-secondary); margin-bottom: 1.5rem; }
+
+        footer { padding: 3rem 2rem; border-top: 1px solid var(--border-subtle); text-align: center; }
+        footer p { color: var(--text-tertiary); font-size: 0.875rem; }
+        footer a { color: var(--text-tertiary); text-decoration: none; }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="/" class="logo">Fixology</a>
+            <a href="/diagnose" class="btn btn-primary">Get Your Diagnosis</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="sample-badge">📋 Sample Result</div>
+        <h1>What a Diagnosis Looks Like</h1>
+        <p>This is an example of what you'll see after describing your device issue.</p>
+    </section>
+
+    <section class="results-section">
+        <div class="results-container">
+            <!-- Device Info -->
+            <div class="result-card">
+                <div class="result-header">
+                    <div class="result-icon">📱</div>
+                    <div>
+                        <h2>iPhone 14 Pro</h2>
+                        <span>Diagnosis ID: FX-2024-DEMO</span>
+                    </div>
+                </div>
+                <div class="result-body">
+                    <div class="result-row">
+                        <span class="result-label">Reported Issue</span>
+                        <span class="result-value">"Phone only charges when tilted"</span>
+                    </div>
+                    <div class="result-row">
+                        <span class="result-label">Detected Symptom</span>
+                        <span class="result-value">Intermittent Charging</span>
+                    </div>
+                    <div class="result-row">
+                        <span class="result-label">Confidence Level</span>
+                        <span class="result-value success">87%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Likely Causes -->
+            <div class="result-card">
+                <div class="result-header">
+                    <div class="result-icon">🔍</div>
+                    <div>
+                        <h2>Likely Causes</h2>
+                        <span>Ranked by probability</span>
+                    </div>
+                </div>
+                <div class="result-body">
+                    <ul class="causes-list">
+                        <li>
+                            <div class="cause-header">
+                                <span class="cause-name">Charging Port Debris/Damage</span>
+                                <span class="cause-likelihood">75% likely</span>
+                            </div>
+                            <p class="cause-desc">Lint, dust, or physical damage to the Lightning port preventing proper connection.</p>
+                        </li>
+                        <li>
+                            <div class="cause-header">
+                                <span class="cause-name">Charging Port Flex Cable</span>
+                                <span class="cause-likelihood">20% likely</span>
+                            </div>
+                            <p class="cause-desc">Internal flex cable connecting the port may be damaged or loose.</p>
+                        </li>
+                        <li>
+                            <div class="cause-header">
+                                <span class="cause-name">Tristar/Hydra IC Failure</span>
+                                <span class="cause-likelihood">5% likely</span>
+                            </div>
+                            <p class="cause-desc">Board-level charging IC failure (requires microsoldering).</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Recommended Tests -->
+            <div class="result-card">
+                <div class="result-header">
+                    <div class="result-icon">🧪</div>
+                    <div>
+                        <h2>Recommended Tests</h2>
+                        <span>What a technician would check</span>
+                    </div>
+                </div>
+                <div class="result-body">
+                    <ul class="tests-list">
+                        <li>Visual inspection of charging port for debris</li>
+                        <li>Test with known-good cable and charger</li>
+                        <li>Check for bent or damaged pins in port</li>
+                        <li>Flex cable continuity test</li>
+                        <li>Amperage draw test during charge</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Price Range -->
+            <div class="result-card">
+                <div class="result-header">
+                    <div class="result-icon">💰</div>
+                    <div>
+                        <h2>Estimated Price Range</h2>
+                        <span>Based on local market data</span>
+                    </div>
+                </div>
+                <div class="result-body">
+                    <div class="price-range">
+                        <div class="price-value">$49 – $89</div>
+                        <p class="price-note">For charging port replacement. Board-level repair would be $150+</p>
+                    </div>
+                    <div class="result-row">
+                        <span class="result-label">Repair Time</span>
+                        <span class="result-value">30-60 minutes</span>
+                    </div>
+                    <div class="result-row">
+                        <span class="result-label">Difficulty</span>
+                        <span class="result-value warning">Moderate</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Red Flags -->
+            <div class="result-card">
+                <div class="result-header">
+                    <div class="result-icon">⚠️</div>
+                    <div>
+                        <h2>Safety Check</h2>
+                        <span>Things to watch for</span>
+                    </div>
+                </div>
+                <div class="result-body">
+                    <div class="result-row">
+                        <span class="result-label">Red Flags Detected</span>
+                        <span class="result-value success">None</span>
+                    </div>
+                    <div class="red-flags" style="background: rgba(109,247,255,0.05); border-color: rgba(109,247,255,0.2);">
+                        <h4 style="color: var(--cyan-glow);">✓ No immediate safety concerns</h4>
+                        <p>This issue is safe to continue using your phone while you arrange repair, but avoid using damaged cables.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <h2>Ready to Diagnose Your Device?</h2>
+        <p>Get a free, personalized diagnosis in under a minute.</p>
+        <a href="/diagnose" class="btn btn-primary btn-lg">Start Free Diagnosis →</a>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Fixology. <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></p>
+    </footer>
+</body>
+</html>

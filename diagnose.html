@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free AI Diagnosis – Fixology</title>
+    <meta name="description" content="Describe your device issue and get an instant AI diagnosis with price ranges. Free, no account needed.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --lavender-300: #B48FFF;
+            --lavender-400: #8E75FF;
+            --lavender-500: #6B59FF;
+            --cyan-glow: #6DF7FF;
+            --bg-primary: #07070A;
+            --bg-secondary: #0D0D12;
+            --bg-card: #18181F;
+            --text-primary: #FFFFFF;
+            --text-secondary: #A0A0B0;
+            --text-tertiary: #6B6B7B;
+            --border-subtle: rgba(255, 255, 255, 0.06);
+            --border-medium: rgba(255, 255, 255, 0.1);
+            --gradient-lavender: linear-gradient(135deg, #B48FFF 0%, #8E75FF 50%, #6B59FF 100%);
+            --font-main: 'Inter', -apple-system, sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: var(--font-main);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            padding: 1rem 2rem;
+            background: rgba(7, 7, 10, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            background: var(--gradient-lavender);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover, .nav-links a.active { color: var(--lavender-300); }
+        .btn {
+            padding: 0.625rem 1.25rem;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-ghost {
+            background: transparent;
+            color: var(--text-secondary);
+        }
+        .btn-primary {
+            background: var(--gradient-lavender);
+            color: var(--text-primary);
+        }
+
+        /* Main Content */
+        .diagnose-page {
+            padding-top: 80px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .diagnose-hero {
+            text-align: center;
+            padding: 4rem 2rem 3rem;
+            background: var(--bg-secondary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .diagnose-hero::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 400px;
+            background: radial-gradient(ellipse, rgba(142, 117, 255, 0.12) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .diagnose-hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .diagnose-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.375rem 0.875rem;
+            background: rgba(142, 117, 255, 0.1);
+            border: 1px solid rgba(142, 117, 255, 0.2);
+            border-radius: 100px;
+            font-size: 0.8125rem;
+            color: var(--lavender-300);
+            margin-bottom: 1.5rem;
+        }
+
+        .diagnose-badge-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--cyan-glow);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--cyan-glow);
+        }
+
+        .diagnose-hero h1 {
+            font-size: clamp(2rem, 4vw, 2.75rem);
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin-bottom: 1rem;
+        }
+
+        .diagnose-hero h1 span {
+            background: var(--gradient-lavender);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .diagnose-hero p {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* Examples Section */
+        .examples-section {
+            padding: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .examples-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.75rem;
+        }
+
+        .example-chip {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 0.875rem 1rem;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .example-chip:hover {
+            border-color: var(--lavender-400);
+            color: var(--text-primary);
+            background: rgba(142, 117, 255, 0.05);
+        }
+
+        /* Chat Container */
+        .chat-section {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .chat-container {
+            width: 100%;
+            max-width: 700px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-medium);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.4);
+        }
+
+        .chat-header {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: rgba(142, 117, 255, 0.03);
+        }
+
+        .chat-avatar {
+            width: 44px;
+            height: 44px;
+            background: var(--gradient-lavender);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            box-shadow: 0 0 20px rgba(142, 117, 255, 0.3);
+        }
+
+        .chat-info h4 {
+            font-size: 0.9375rem;
+            font-weight: 600;
+            letter-spacing: -0.2px;
+        }
+
+        .chat-info span {
+            font-size: 0.8125rem;
+            color: var(--text-tertiary);
+        }
+
+        .chat-status {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 0.375rem;
+            font-size: 0.8125rem;
+            color: var(--cyan-glow);
+        }
+
+        .chat-status::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: var(--cyan-glow);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--cyan-glow);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .chat-body {
+            padding: 3rem 2rem;
+            text-align: center;
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chat-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.8;
+        }
+
+        .chat-body h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.3px;
+        }
+
+        .chat-body p {
+            color: var(--text-secondary);
+            font-size: 0.9375rem;
+            margin-bottom: 1.5rem;
+            max-width: 400px;
+        }
+
+        .chat-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            background: var(--gradient-lavender);
+            color: var(--text-primary);
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+            box-shadow: 0 0 30px rgba(142, 117, 255, 0.3);
+        }
+
+        .chat-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 40px rgba(142, 117, 255, 0.4);
+        }
+
+        /* Info Cards */
+        .info-section {
+            padding: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .info-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 1.25rem;
+            text-align: center;
+        }
+
+        .info-icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .info-card h4 {
+            font-size: 0.9375rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .info-card p {
+            font-size: 0.8125rem;
+            color: var(--text-tertiary);
+        }
+
+        /* Safety Warning */
+        .safety-section {
+            padding: 0 2rem 3rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .safety-card {
+            background: rgba(255, 107, 107, 0.05);
+            border: 1px solid rgba(255, 107, 107, 0.2);
+            border-radius: 12px;
+            padding: 1.25rem 1.5rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .safety-icon {
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .safety-card h4 {
+            font-size: 0.9375rem;
+            font-weight: 600;
+            color: #FF6B6B;
+            margin-bottom: 0.25rem;
+        }
+
+        .safety-card p {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        footer {
+            padding: 2rem;
+            text-align: center;
+            border-top: 1px solid var(--border-subtle);
+        }
+        footer p {
+            color: var(--text-tertiary);
+            font-size: 0.875rem;
+        }
+        footer a {
+            color: var(--text-tertiary);
+            text-decoration: none;
+        }
+        footer a:hover { color: var(--lavender-300); }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .info-grid { grid-template-columns: 1fr; }
+            .examples-grid { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="/" class="logo">Fixology</a>
+            <ul class="nav-links">
+                <li><a href="/diagnose" class="active">Diagnose</a></li>
+                <li><a href="/for-shops">For Shops</a></li>
+                <li><a href="/pricing">Pricing</a></li>
+                <li><a href="/learn">Learn</a></li>
+            </ul>
+            <a href="/for-shops" class="btn btn-ghost">For Repair Shops</a>
+        </div>
+    </nav>
+
+    <main class="diagnose-page">
+        <!-- Hero -->
+        <section class="diagnose-hero">
+            <div class="diagnose-hero-content">
+                <div class="diagnose-badge">
+                    <span class="diagnose-badge-dot"></span>
+                    Free AI-Powered Diagnosis
+                </div>
+                <h1>Describe Your Issue. <span>Get Answers.</span></h1>
+                <p>Tell our AI what's wrong with your device in plain English. We'll identify the likely cause, give you a realistic price range, and help you find the right repair solution.</p>
+            </div>
+        </section>
+
+        <!-- Example Prompts -->
+        <section class="examples-section">
+            <div class="examples-label">Try These Examples</div>
+            <div class="examples-grid">
+                <div class="example-chip">"My phone won't charge"</div>
+                <div class="example-chip">"Battery drains super fast"</div>
+                <div class="example-chip">"Screen has green lines"</div>
+                <div class="example-chip">"Stuck on Apple logo"</div>
+                <div class="example-chip">"Phone keeps restarting"</div>
+                <div class="example-chip">"No sound from speaker"</div>
+            </div>
+        </section>
+
+        <!-- Chat Interface -->
+        <section class="chat-section">
+            <div class="chat-container">
+                <div class="chat-header">
+                    <div class="chat-avatar">🧠</div>
+                    <div class="chat-info">
+                        <h4>Fixology Repair Assistant</h4>
+                        <span>AI-Powered Device Diagnosis</span>
+                    </div>
+                    <div class="chat-status">Online</div>
+                </div>
+                <div class="chat-body">
+                    <div class="chat-icon">💬</div>
+                    <h3>Ready to diagnose your device</h3>
+                    <p>Click below to start a conversation with our AI. Describe your problem and get an instant diagnosis — no account required.</p>
+                    <a href="https://chatgpt.com/g/g-692e842d0dc48191989c1f877d00165d-fixology-repair-assistant" target="_blank" class="chat-cta">
+                        Start Free Diagnosis
+                        <span>→</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Info Cards -->
+        <section class="info-section">
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="info-icon">🆓</div>
+                    <h4>100% Free</h4>
+                    <p>No account, no payment, no catch</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">⚡</div>
+                    <h4>Instant Results</h4>
+                    <p>Get diagnosis in under a minute</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">🔒</div>
+                    <h4>Private & Secure</h4>
+                    <p>We never sell your data</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Safety Warning -->
+        <section class="safety-section">
+            <div class="safety-card">
+                <div class="safety-icon">⚠️</div>
+                <div>
+                    <h4>Safety First</h4>
+                    <p>If your device is smoking, extremely hot, has a swollen/bulging battery, or has been exposed to liquid — stop using it immediately and bring it to a repair shop. Our AI will flag these dangerous conditions.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Fixology. <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/for-shops">For Repair Shops</a></p>
+    </footer>
+</body>
+</html>

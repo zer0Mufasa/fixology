@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn – Fixology</title>
+    <meta name="description" content="Guides, tutorials, and knowledge about device repair. Learn from the experts.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --lavender-300: #B48FFF;
+            --lavender-400: #8E75FF;
+            --cyan-glow: #6DF7FF;
+            --bg-primary: #07070A;
+            --bg-secondary: #0D0D12;
+            --bg-card: #18181F;
+            --text-primary: #FFFFFF;
+            --text-secondary: #A0A0B0;
+            --text-tertiary: #6B6B7B;
+            --border-subtle: rgba(255, 255, 255, 0.06);
+            --gradient-lavender: linear-gradient(135deg, #B48FFF 0%, #8E75FF 50%, #6B59FF 100%);
+            --font-main: 'Inter', -apple-system, sans-serif;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: var(--font-main); background: var(--bg-primary); color: var(--text-primary); }
+
+        .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 1rem 2rem; background: rgba(7,7,10,0.9); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border-subtle); }
+        .nav-container { max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: 700; text-decoration: none; background: var(--gradient-lavender); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+        .nav-links a { color: var(--text-secondary); text-decoration: none; font-size: 0.875rem; font-weight: 500; }
+        .nav-links a:hover, .nav-links a.active { color: var(--lavender-300); }
+        .btn { padding: 0.625rem 1.25rem; border-radius: 8px; font-size: 0.875rem; font-weight: 500; text-decoration: none; }
+        .btn-primary { background: var(--gradient-lavender); color: var(--text-primary); }
+
+        .hero { padding: 10rem 2rem 3rem; text-align: center; }
+        .hero h1 { font-size: clamp(2.5rem, 5vw, 3rem); font-weight: 700; letter-spacing: -1.5px; margin-bottom: 1rem; }
+        .hero p { font-size: 1.125rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto; }
+
+        section { padding: 3rem 2rem; }
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        .category-tabs { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; margin-bottom: 3rem; }
+        .category-tab { padding: 0.625rem 1.25rem; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 100px; color: var(--text-secondary); font-size: 0.875rem; font-weight: 500; cursor: pointer; transition: all 0.2s; }
+        .category-tab:hover, .category-tab.active { background: var(--gradient-lavender); color: var(--text-primary); border-color: transparent; }
+
+        .articles-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1.5rem; }
+        .article-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px; overflow: hidden; transition: all 0.3s; text-decoration: none; color: inherit; display: block; }
+        .article-card:hover { border-color: var(--lavender-400); transform: translateY(-4px); }
+        .article-image { height: 180px; background: var(--bg-secondary); display: flex; align-items: center; justify-content: center; font-size: 3.5rem; }
+        .article-content { padding: 1.5rem; }
+        .article-category { font-size: 0.6875rem; font-weight: 600; color: var(--lavender-400); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.5rem; }
+        .article-title { font-size: 1.125rem; font-weight: 600; margin-bottom: 0.5rem; line-height: 1.4; }
+        .article-excerpt { font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 1rem; line-height: 1.6; }
+        .article-meta { display: flex; justify-content: space-between; font-size: 0.8125rem; color: var(--text-tertiary); }
+
+        .featured { background: var(--bg-secondary); margin-top: 3rem; }
+        .featured-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; overflow: hidden; max-width: 900px; margin: 0 auto; }
+        .featured-image { background: var(--bg-secondary); display: flex; align-items: center; justify-content: center; font-size: 5rem; min-height: 300px; }
+        .featured-content { padding: 2.5rem 2.5rem 2.5rem 0; display: flex; flex-direction: column; justify-content: center; }
+        .featured-label { font-size: 0.6875rem; font-weight: 600; color: var(--cyan-glow); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.75rem; }
+        .featured-content h3 { font-size: 1.5rem; font-weight: 700; margin-bottom: 0.75rem; }
+        .featured-content p { color: var(--text-secondary); margin-bottom: 1.5rem; line-height: 1.7; }
+
+        .cta-section { text-align: center; padding: 5rem 2rem; }
+        .cta-section h2 { font-size: 2rem; font-weight: 700; margin-bottom: 0.75rem; }
+        .cta-section p { color: var(--text-secondary); margin-bottom: 1.5rem; }
+
+        footer { background: var(--bg-secondary); padding: 3rem 2rem; border-top: 1px solid var(--border-subtle); text-align: center; }
+        footer p { color: var(--text-tertiary); font-size: 0.875rem; }
+        footer a { color: var(--text-tertiary); text-decoration: none; }
+        footer a:hover { color: var(--lavender-300); }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .articles-grid { grid-template-columns: 1fr; }
+            .featured-card { grid-template-columns: 1fr; }
+            .featured-content { padding: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="/" class="logo">Fixology</a>
+            <ul class="nav-links">
+                <li><a href="/diagnose">Diagnose</a></li>
+                <li><a href="/for-shops">For Shops</a></li>
+                <li><a href="/pricing">Pricing</a></li>
+                <li><a href="/learn" class="active">Learn</a></li>
+            </ul>
+            <a href="/diagnose" class="btn btn-primary">Get Diagnosis</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>Learn About Device Repair</h1>
+        <p>Guides, tutorials, and expert knowledge to help you understand device issues and make smarter repair decisions.</p>
+    </section>
+
+    <section>
+        <div class="container">
+            <div class="category-tabs">
+                <button class="category-tab active">All</button>
+                <button class="category-tab">Repair Basics</button>
+                <button class="category-tab">Troubleshooting</button>
+                <button class="category-tab">Safety</button>
+                <button class="category-tab">For Technicians</button>
+                <button class="category-tab">Panic Logs</button>
+            </div>
+
+            <div class="articles-grid">
+                <a href="#" class="article-card">
+                    <div class="article-image">🔋</div>
+                    <div class="article-content">
+                        <div class="article-category">Repair Basics</div>
+                        <h3 class="article-title">Is My Phone Worth Fixing?</h3>
+                        <p class="article-excerpt">A simple framework to decide whether to repair or replace your device.</p>
+                        <div class="article-meta"><span>5 min read</span><span>Dec 2024</span></div>
+                    </div>
+                </a>
+                <a href="#" class="article-card">
+                    <div class="article-image">💧</div>
+                    <div class="article-content">
+                        <div class="article-category">Safety</div>
+                        <h3 class="article-title">What Liquid Damage Really Does</h3>
+                        <p class="article-excerpt">The truth about water damage, rice myths, and corrosion inside your device.</p>
+                        <div class="article-meta"><span>7 min read</span><span>Dec 2024</span></div>
+                    </div>
+                </a>
+                <a href="#" class="article-card">
+                    <div class="article-image">📋</div>
+                    <div class="article-content">
+                        <div class="article-category">Panic Logs</div>
+                        <h3 class="article-title">Understanding iPhone Panic Logs</h3>
+                        <p class="article-excerpt">What those cryptic codes mean and how technicians decode them.</p>
+                        <div class="article-meta"><span>10 min read</span><span>Dec 2024</span></div>
+                    </div>
+                </a>
+                <a href="#" class="article-card">
+                    <div class="article-image">⚠️</div>
+                    <div class="article-content">
+                        <div class="article-category">Safety</div>
+                        <h3 class="article-title">Signs Your Battery Is Dangerous</h3>
+                        <p class="article-excerpt">How to spot a swollen or failing battery before it becomes a fire hazard.</p>
+                        <div class="article-meta"><span>4 min read</span><span>Dec 2024</span></div>
+                    </div>
+                </a>
+                <a href="#" class="article-card">
+                    <div class="article-image">🔌</div>
+                    <div class="article-content">
+                        <div class="article-category">Troubleshooting</div>
+                        <h3 class="article-title">Why Your Phone Won't Charge</h3>
+                        <p class="article-excerpt">Common charging issues and how to diagnose them yourself.</p>
+                        <div class="article-meta"><span>6 min read</span><span>Dec 2024</span></div>
+                    </div>
+                </a>
+                <a href="#" class="article-card">
+                    <div class="article-image">🛡️</div>
+                    <div class="article-content">
+                        <div class="article-category">Repair Basics</div>
+                        <h3 class="article-title">How to Avoid Cheap Parts Scams</h3>
+                        <p class="article-excerpt">What to look for in quality replacement parts and red flags to avoid.</p>
+                        <div class="article-meta"><span>8 min read</span><span>Dec 2024</span></div>
+                    </div>
+                </a>
+                <a href="#" class="article-card">
+                    <div class="article-image">🧠</div>
+                    <div class="article-content">
+                        <div class="article-category">For Technicians</div>
+                        <h3 class="article-title">Training New Techs with AI</h3>
+                        <p class="article-excerpt">How Fixology helps shops train new technicians faster with guided SOPs.</p>
+                        <div class="article-meta"><span>6 min read</span><span>Dec 2024</span></div>
+                    </div>
+                </a>
+                <a href="#" class="article-card">
+                    <div class="article-image">📊</div>
+                    <div class="article-content">
+                        <div class="article-category">For Technicians</div>
+                        <h3 class="article-title">Board-Level Failure Symptoms</h3>
+                        <p class="article-excerpt">When a repair goes beyond simple parts replacement.</p>
+                        <div class="article-meta"><span>12 min read</span><span>Dec 2024</span></div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="featured">
+        <div class="container">
+            <div class="featured-card">
+                <div class="featured-image">📖</div>
+                <div class="featured-content">
+                    <div class="featured-label">Featured Guide</div>
+                    <h3>The Complete Guide to iPhone Repair Costs</h3>
+                    <p>Everything you need to know about what repairs cost, what affects pricing, and how to get the best value for screens, batteries, charging ports, and more.</p>
+                    <a href="#" class="btn btn-primary">Read the Guide</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <h2>Got a Device Issue?</h2>
+        <p>Skip the reading — get an instant AI diagnosis and price estimate.</p>
+        <a href="/diagnose" class="btn btn-primary">Diagnose My Device</a>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Fixology. <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/contact">Contact</a></p>
+    </footer>
+</body>
+</html>

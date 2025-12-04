@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fixology – The AI Brain for Phone & Device Repair</title>
+    <meta name="description" content="AI-powered diagnostics for customers. Complete repair shop SaaS for technicians. Built by real repair techs.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* Lavender Tech Gradient */
+            --lavender-100: #E8E0FF;
+            --lavender-200: #D4C4FF;
+            --lavender-300: #B48FFF;
+            --lavender-400: #8E75FF;
+            --lavender-500: #6B59FF;
+            --lavender-600: #5344CC;
+            
+            /* Neon Cyan Accent */
+            --cyan-glow: #6DF7FF;
+            --cyan-dim: #4ED8E0;
+            
+            /* Dark Theme */
+            --bg-primary: #07070A;
+            --bg-secondary: #0D0D12;
+            --bg-tertiary: #131318;
+            --bg-card: #18181F;
+            --bg-card-hover: #1E1E26;
+            
+            /* Text */
+            --text-primary: #FFFFFF;
+            --text-secondary: #A0A0B0;
+            --text-tertiary: #6B6B7B;
+            
+            /* Borders */
+            --border-subtle: rgba(255, 255, 255, 0.06);
+            --border-medium: rgba(255, 255, 255, 0.1);
+            
+            /* Gradients */
+            --gradient-lavender: linear-gradient(135deg, #B48FFF 0%, #8E75FF 50%, #6B59FF 100%);
+            --gradient-glow: linear-gradient(135deg, rgba(180, 143, 255, 0.15) 0%, rgba(109, 247, 255, 0.08) 100%);
+            --gradient-hero: radial-gradient(ellipse at 50% 0%, rgba(142, 117, 255, 0.15) 0%, transparent 50%);
+            
+            /* Typography */
+            --font-main: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            
+            /* Spacing */
+            --space-xs: 0.25rem;
+            --space-sm: 0.5rem;
+            --space-md: 1rem;
+            --space-lg: 1.5rem;
+            --space-xl: 2rem;
+            --space-2xl: 3rem;
+            --space-3xl: 4rem;
+            --space-4xl: 6rem;
+            --space-5xl: 8rem;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ============================================
+           NAVIGATION
+        ============================================ */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: var(--space-md) var(--space-xl);
+            background: rgba(7, 7, 10, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            background: var(--gradient-lavender);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: var(--space-2xl);
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: color 0.2s ease;
+            letter-spacing: -0.2px;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-cta {
+            display: flex;
+            gap: var(--space-md);
+            align-items: center;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.625rem 1.25rem;
+            border-radius: 8px;
+            font-family: var(--font-main);
+            font-size: 0.875rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border: none;
+            letter-spacing: -0.2px;
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--text-secondary);
+        }
+
+        .btn-ghost:hover {
+            color: var(--text-primary);
+            background: var(--bg-card);
+        }
+
+        .btn-primary {
+            background: var(--gradient-lavender);
+            color: var(--text-primary);
+            box-shadow: 0 0 20px rgba(142, 117, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 0 30px rgba(142, 117, 255, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border: 1px solid var(--border-medium);
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--lavender-400);
+        }
+
+        .btn-lg {
+            padding: 0.875rem 1.75rem;
+            font-size: 0.9375rem;
+        }
+
+        .btn-icon {
+            margin-left: 0.5rem;
+            font-size: 1rem;
+        }
+
+        /* ============================================
+           HERO SECTION
+        ============================================ */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-5xl) var(--space-xl);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--gradient-hero);
+            pointer-events: none;
+        }
+
+        .hero-grid {
+            position: absolute;
+            inset: 0;
+            background-image: 
+                linear-gradient(rgba(142, 117, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(142, 117, 255, 0.03) 1px, transparent 1px);
+            background-size: 80px 80px;
+            mask-image: radial-gradient(ellipse at center, black 20%, transparent 70%);
+        }
+
+        .hero-glow {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(142, 117, 255, 0.12) 0%, transparent 70%);
+            top: 10%;
+            left: 50%;
+            transform: translateX(-50%);
+            pointer-events: none;
+            animation: pulse-glow 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.5; transform: translateX(-50%) scale(1); }
+            50% { opacity: 0.8; transform: translateX(-50%) scale(1.1); }
+        }
+
+        .hero-content {
+            max-width: 900px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-sm);
+            padding: 0.375rem 0.875rem;
+            background: rgba(142, 117, 255, 0.1);
+            border: 1px solid rgba(142, 117, 255, 0.2);
+            border-radius: 100px;
+            font-size: 0.8125rem;
+            color: var(--lavender-300);
+            margin-bottom: var(--space-xl);
+            animation: fade-up 0.8s ease;
+        }
+
+        .hero-badge-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--cyan-glow);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--cyan-glow);
+            animation: blink 2s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        .hero-title {
+            font-size: clamp(2.75rem, 6vw, 4.5rem);
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -2px;
+            margin-bottom: var(--space-lg);
+            animation: fade-up 0.8s ease 0.1s both;
+        }
+
+        .hero-title-gradient {
+            background: var(--gradient-lavender);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 650px;
+            margin: 0 auto var(--space-2xl);
+            line-height: 1.7;
+            letter-spacing: -0.3px;
+            animation: fade-up 0.8s ease 0.2s both;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: var(--space-md);
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fade-up 0.8s ease 0.3s both;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: var(--space-3xl);
+            justify-content: center;
+            margin-top: var(--space-4xl);
+            padding-top: var(--space-2xl);
+            border-top: 1px solid var(--border-subtle);
+            animation: fade-up 0.8s ease 0.4s both;
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--lavender-300);
+            letter-spacing: -1px;
+        }
+
+        .hero-stat-label {
+            font-size: 0.875rem;
+            color: var(--text-tertiary);
+            margin-top: var(--space-xs);
+        }
+
+        @keyframes fade-up {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ============================================
+           SECTIONS - GENERAL
+        ============================================ */
+        section {
+            padding: var(--space-5xl) var(--space-xl);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: var(--space-4xl);
+        }
+
+        .section-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--lavender-400);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: var(--space-md);
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 2.75rem);
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin-bottom: var(--space-md);
+        }
+
+        .section-subtitle {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        /* ============================================
+           HOW IT WORKS
+        ============================================ */
+        .how-it-works {
+            background: var(--bg-secondary);
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--space-lg);
+        }
+
+        .step-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: var(--space-xl);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .step-card:hover {
+            border-color: var(--lavender-500);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-lavender);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: var(--space-lg);
+            box-shadow: 0 0 20px rgba(142, 117, 255, 0.3);
+        }
+
+        .step-card h3 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: var(--space-sm);
+            letter-spacing: -0.3px;
+        }
+
+        .step-card p {
+            font-size: 0.9375rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .step-connector {
+            position: absolute;
+            right: -24px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--lavender-500);
+            font-size: 1.25rem;
+            opacity: 0.5;
+        }
+
+        .step-card:last-child .step-connector {
+            display: none;
+        }
+
+        /* ============================================
+           DUAL VALUE PROP
+        ============================================ */
+        .dual-value {
+            background: var(--bg-primary);
+        }
+
+        .dual-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-xl);
+        }
+
+        .value-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 20px;
+            padding: var(--space-2xl);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .value-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-lavender);
+        }
+
+        .value-card.cyan::before {
+            background: linear-gradient(90deg, var(--cyan-glow), var(--cyan-dim));
+        }
+
+        .value-icon {
+            width: 56px;
+            height: 56px;
+            background: rgba(142, 117, 255, 0.1);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: var(--space-lg);
+        }
+
+        .value-card.cyan .value-icon {
+            background: rgba(109, 247, 255, 0.1);
+        }
+
+        .value-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: var(--space-sm);
+            letter-spacing: -0.5px;
+        }
+
+        .value-card > p {
+            color: var(--text-secondary);
+            margin-bottom: var(--space-xl);
+            line-height: 1.7;
+        }
+
+        .value-features {
+            list-style: none;
+            margin-bottom: var(--space-xl);
+        }
+
+        .value-features li {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            padding: var(--space-sm) 0;
+            color: var(--text-secondary);
+            font-size: 0.9375rem;
+        }
+
+        .value-features li::before {
+            content: '✓';
+            color: var(--lavender-400);
+            font-weight: 600;
+        }
+
+        .value-card.cyan .value-features li::before {
+            color: var(--cyan-glow);
+        }
+
+        /* ============================================
+           FEATURES GRID
+        ============================================ */
+        .features {
+            background: var(--bg-secondary);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-lg);
+        }
+
+        .feature-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: var(--space-xl);
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            border-color: rgba(142, 117, 255, 0.3);
+            background: var(--bg-card-hover);
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(142, 117, 255, 0.1);
+            border: 1px solid rgba(142, 117, 255, 0.2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            margin-bottom: var(--space-lg);
+        }
+
+        .feature-card h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: var(--space-sm);
+            letter-spacing: -0.2px;
+        }
+
+        .feature-card p {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* ============================================
+           DIAGNOSTIC PREVIEW
+        ============================================ */
+        .diagnostic-preview {
+            background: var(--bg-primary);
+        }
+
+        .preview-container {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: var(--space-3xl);
+            align-items: center;
+        }
+
+        .preview-content h2 {
+            font-size: 2.25rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin-bottom: var(--space-md);
+        }
+
+        .preview-content p {
+            color: var(--text-secondary);
+            font-size: 1.0625rem;
+            line-height: 1.7;
+            margin-bottom: var(--space-xl);
+        }
+
+        .preview-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.4);
+        }
+
+        .preview-header {
+            padding: var(--space-lg);
+            border-bottom: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+        }
+
+        .preview-avatar {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-lavender);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.125rem;
+        }
+
+        .preview-info h4 {
+            font-size: 0.9375rem;
+            font-weight: 600;
+        }
+
+        .preview-info span {
+            font-size: 0.8125rem;
+            color: var(--text-tertiary);
+        }
+
+        .preview-status {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+            font-size: 0.8125rem;
+            color: var(--cyan-glow);
+        }
+
+        .preview-status::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: var(--cyan-glow);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--cyan-glow);
+        }
+
+        .preview-body {
+            padding: var(--space-lg);
+        }
+
+        .preview-result {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            padding: var(--space-lg);
+        }
+
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            padding: var(--space-sm) 0;
+            border-bottom: 1px solid var(--border-subtle);
+            font-size: 0.9375rem;
+        }
+
+        .result-row:last-child {
+            border-bottom: none;
+        }
+
+        .result-label {
+            color: var(--text-tertiary);
+        }
+
+        .result-value {
+            font-weight: 500;
+        }
+
+        .result-value.success {
+            color: var(--cyan-glow);
+        }
+
+        .result-value.warning {
+            color: #FFB84D;
+        }
+
+        /* ============================================
+           TESTIMONIALS
+        ============================================ */
+        .testimonials {
+            background: var(--bg-secondary);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-lg);
+        }
+
+        .testimonial-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: var(--space-xl);
+        }
+
+        .testimonial-rating {
+            display: flex;
+            gap: 2px;
+            margin-bottom: var(--space-md);
+            color: #FFB84D;
+        }
+
+        .testimonial-text {
+            font-size: 0.9375rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: var(--space-lg);
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+        }
+
+        .testimonial-avatar {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-lavender);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+
+        .testimonial-name {
+            font-weight: 600;
+            font-size: 0.9375rem;
+        }
+
+        .testimonial-role {
+            font-size: 0.8125rem;
+            color: var(--text-tertiary);
+        }
+
+        /* ============================================
+           FAQ
+        ============================================ */
+        .faq {
+            background: var(--bg-primary);
+        }
+
+        .faq-grid {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .faq-question {
+            width: 100%;
+            padding: var(--space-lg) 0;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-family: var(--font-main);
+            font-size: 1rem;
+            font-weight: 500;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: color 0.2s ease;
+        }
+
+        .faq-question:hover {
+            color: var(--lavender-300);
+        }
+
+        .faq-icon {
+            font-size: 1.25rem;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+        }
+
+        .faq-answer p {
+            padding-bottom: var(--space-lg);
+            color: var(--text-secondary);
+            font-size: 0.9375rem;
+            line-height: 1.7;
+        }
+
+        /* ============================================
+           CTA SECTION
+        ============================================ */
+        .cta-section {
+            background: var(--bg-secondary);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -200px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 800px;
+            height: 400px;
+            background: radial-gradient(ellipse, rgba(142, 117, 255, 0.15) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin-bottom: var(--space-md);
+        }
+
+        .cta-subtitle {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            margin-bottom: var(--space-xl);
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: var(--space-md);
+            justify-content: center;
+        }
+
+        /* ============================================
+           FOOTER
+        ============================================ */
+        .footer {
+            background: var(--bg-primary);
+            padding: var(--space-4xl) var(--space-xl) var(--space-xl);
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+            gap: var(--space-3xl);
+            max-width: 1200px;
+            margin: 0 auto var(--space-3xl);
+        }
+
+        .footer-brand p {
+            color: var(--text-secondary);
+            font-size: 0.9375rem;
+            margin-top: var(--space-md);
+            max-width: 280px;
+            line-height: 1.6;
+        }
+
+        .footer-column h4 {
+            font-size: 0.8125rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-tertiary);
+            margin-bottom: var(--space-lg);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9375rem;
+            display: block;
+            padding: var(--space-xs) 0;
+            transition: color 0.2s ease;
+        }
+
+        .footer-column a:hover {
+            color: var(--lavender-300);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: var(--space-xl);
+            border-top: 1px solid var(--border-subtle);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.875rem;
+            color: var(--text-tertiary);
+        }
+
+        .footer-legal {
+            display: flex;
+            gap: var(--space-lg);
+        }
+
+        .footer-legal a {
+            color: var(--text-tertiary);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .footer-legal a:hover {
+            color: var(--text-secondary);
+        }
+
+        /* ============================================
+           RESPONSIVE
+        ============================================ */
+        @media (max-width: 1024px) {
+            .steps-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .step-connector {
+                display: none;
+            }
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .preview-container {
+                grid-template-columns: 1fr;
+            }
+            .footer-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .hero-stats {
+                flex-direction: column;
+                gap: var(--space-lg);
+            }
+            .steps-grid,
+            .dual-grid,
+            .features-grid,
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .footer-bottom {
+                flex-direction: column;
+                gap: var(--space-md);
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="/" class="logo">Fixology</a>
+            <ul class="nav-links">
+                <li><a href="/diagnose">Diagnose</a></li>
+                <li><a href="/for-shops">For Shops</a></li>
+                <li><a href="/pricing">Pricing</a></li>
+                <li><a href="/learn">Learn</a></li>
+                <li><a href="/about">About</a></li>
+            </ul>
+            <div class="nav-cta">
+                <a href="/login" class="btn btn-ghost">Login</a>
+                <a href="/diagnose" class="btn btn-primary">Get Diagnosis</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-grid"></div>
+        <div class="hero-glow"></div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="hero-badge-dot"></span>
+                AI-Powered Repair Intelligence
+            </div>
+            <h1 class="hero-title">
+                The <span class="hero-title-gradient">AI Brain</span> for Phone & Device Repair
+            </h1>
+            <p class="hero-subtitle">
+                Customers get instant diagnoses and fair price ranges. Repair shops get a complete AI-powered platform — diagnostics, POS, inventory, training, and more.
+            </p>
+            <div class="hero-cta">
+                <a href="/diagnose" class="btn btn-primary btn-lg">
+                    Diagnose My Device
+                    <span class="btn-icon">→</span>
+                </a>
+                <a href="/for-shops" class="btn btn-secondary btn-lg">
+                    For Repair Shops
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="hero-stat-value">50+</div>
+                    <div class="hero-stat-label">Symptoms Mapped</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-value">65+</div>
+                    <div class="hero-stat-label">Causes Identified</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-value">24+</div>
+                    <div class="hero-stat-label">Panic Codes Decoded</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">How It Works</div>
+                <h2 class="section-title">From Symptom to Solution in Minutes</h2>
+                <p class="section-subtitle">Whether you're a customer or a technician, Fixology guides you to the right answer.</p>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>Describe the Issue</h3>
+                    <p>Type your problem in plain English. "Phone only charges when tilted" or "stuck on Apple logo."</p>
+                    <span class="step-connector">→</span>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>AI Analyzes Symptoms</h3>
+                    <p>Our knowledge graph maps your description to real diagnostic data from thousands of repairs.</p>
+                    <span class="step-connector">→</span>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>Get Diagnosis + Price</h3>
+                    <p>See likely causes, required tests, repair options, and realistic price ranges.</p>
+                    <span class="step-connector">→</span>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <h3>Connect with a Shop</h3>
+                    <p>Find a trusted repair shop near you or book directly through the platform.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dual Value Proposition -->
+    <section class="dual-value">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Two Sides, One Platform</div>
+                <h2 class="section-title">Built for Everyone in Repair</h2>
+            </div>
+            <div class="dual-grid">
+                <div class="value-card">
+                    <div class="value-icon">👤</div>
+                    <h3>For Customers</h3>
+                    <p>Know what's wrong before you walk in. Get fair prices. Find trusted shops. No more guessing.</p>
+                    <ul class="value-features">
+                        <li>Free AI-powered diagnosis</li>
+                        <li>Realistic price ranges for your area</li>
+                        <li>Red flag warnings for safety issues</li>
+                        <li>Find Fixology partner shops nearby</li>
+                        <li>Track repair status (coming soon)</li>
+                    </ul>
+                    <a href="/diagnose" class="btn btn-primary">Try Free Diagnosis</a>
+                </div>
+                <div class="value-card cyan">
+                    <div class="value-icon">🏪</div>
+                    <h3>For Repair Shops</h3>
+                    <p>Give your team superpowers. Diagnose faster, quote smarter, train better, and grow your business.</p>
+                    <ul class="value-features">
+                        <li>AI Diagnostic Engine for your team</li>
+                        <li>POS, invoicing, and ticketing</li>
+                        <li>Parts inventory + supplier integration</li>
+                        <li>Technician training + SOPs</li>
+                        <li>Website chatbot + lead capture</li>
+                    </ul>
+                    <a href="/for-shops" class="btn btn-primary">Explore the Platform</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Grid -->
+    <section class="features">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Platform Features</div>
+                <h2 class="section-title">Everything Your Shop Needs</h2>
+                <p class="section-subtitle">A complete operating system for device repair businesses.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🧠</div>
+                    <h3>AI Diagnostic Engine</h3>
+                    <p>Symptom → Cause → Test → Repair mapping powered by real technician knowledge.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🧾</div>
+                    <h3>POS & Invoicing</h3>
+                    <p>Create tickets, add parts and labor, calculate totals, and send professional invoices.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📦</div>
+                    <h3>Inventory Management</h3>
+                    <p>Track parts, get low-stock alerts, and see supplier recommendations.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📋</div>
+                    <h3>Panic Log Decoder</h3>
+                    <p>Upload iPhone panic logs and get instant component-level diagnosis.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📚</div>
+                    <h3>Training & SOPs</h3>
+                    <p>Auto-generated playbooks for every repair. Train new techs faster.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💬</div>
+                    <h3>Website Chatbot</h3>
+                    <p>Embed AI on your site to answer questions and capture leads 24/7.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Analytics Dashboard</h3>
+                    <p>See top repairs, revenue trends, conversion rates, and growth opportunities.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Automations</h3>
+                    <p>Auto-send quotes, follow-ups, and status updates based on triggers.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔍</div>
+                    <h3>Device History Lookup</h3>
+                    <p>Check IMEI/serial for repair history, compatibility, and specs.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Diagnostic Preview -->
+    <section class="diagnostic-preview">
+        <div class="container">
+            <div class="preview-container">
+                <div class="preview-content">
+                    <div class="section-label">See It In Action</div>
+                    <h2>AI That Actually Understands Repair</h2>
+                    <p>Unlike generic chatbots, Fixology is built on a real knowledge graph — symptoms, causes, tests, and repairs all connected. The AI doesn't guess; it follows the same logic a senior technician would.</p>
+                    <a href="/diagnose" class="btn btn-primary btn-lg">Try It Now — Free</a>
+                </div>
+                <div class="preview-card">
+                    <div class="preview-header">
+                        <div class="preview-avatar">🔧</div>
+                        <div class="preview-info">
+                            <h4>Fixology AI</h4>
+                            <span>Diagnostic Engine</span>
+                        </div>
+                        <div class="preview-status">Online</div>
+                    </div>
+                    <div class="preview-body">
+                        <div class="preview-result">
+                            <div class="result-row">
+                                <span class="result-label">Device</span>
+                                <span class="result-value">iPhone 14 Pro</span>
+                            </div>
+                            <div class="result-row">
+                                <span class="result-label">Symptom Detected</span>
+                                <span class="result-value">Intermittent charging</span>
+                            </div>
+                            <div class="result-row">
+                                <span class="result-label">Likely Cause</span>
+                                <span class="result-value">Charging port debris/damage</span>
+                            </div>
+                            <div class="result-row">
+                                <span class="result-label">Confidence</span>
+                                <span class="result-value success">87%</span>
+                            </div>
+                            <div class="result-row">
+                                <span class="result-label">Price Range</span>
+                                <span class="result-value">$49 – $89</span>
+                            </div>
+                            <div class="result-row">
+                                <span class="result-label">Red Flags</span>
+                                <span class="result-value warning">None detected</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Trusted by Technicians</div>
+                <h2 class="section-title">What Repair Pros Are Saying</h2>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">★★★★★</div>
+                    <p class="testimonial-text">"Finally, something that actually understands repair. My new techs are diagnosing like they've been here for years."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">JR</div>
+                        <div>
+                            <div class="testimonial-name">James Rodriguez</div>
+                            <div class="testimonial-role">Shop Owner, Texas</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">★★★★★</div>
+                    <p class="testimonial-text">"The panic log decoder alone is worth it. Used to take me 20 minutes to research codes — now it's instant."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">SK</div>
+                        <div>
+                            <div class="testimonial-name">Sarah Kim</div>
+                            <div class="testimonial-role">Lead Technician, California</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">★★★★★</div>
+                    <p class="testimonial-text">"Customers love getting a real answer before they come in. Our close rate went up 40% after adding Fixology."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">MP</div>
+                        <div>
+                            <div class="testimonial-name">Marcus Patel</div>
+                            <div class="testimonial-role">Owner, PhoneFix Miami</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">FAQ</div>
+                <h2 class="section-title">Common Questions</h2>
+            </div>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Is the diagnosis free for customers?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Yes, completely free. Customers can describe their issue and get a diagnosis, price range, and shop recommendations at no cost.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        How accurate is the AI?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Fixology is built from real repair data — panic logs, symptoms, causes, and tests mapped by experienced technicians. It's not generic AI; it's specialized repair intelligence.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Does this replace technicians?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>No. Fixology is a tool that makes technicians faster and more accurate. It handles the routine diagnostic logic so your team can focus on skilled repairs.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        What devices do you support?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Currently we specialize in iPhones with deep panic log and component-level knowledge. Android, tablets, and other devices are coming soon.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        How much does the shop platform cost?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>We offer plans starting at $39/month. See our pricing page for full details on Starter, Pro, and Enterprise tiers.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="cta-title">Ready to Upgrade Your Repair Game?</h2>
+                <p class="cta-subtitle">Join repair shops using AI to diagnose faster, quote smarter, and grow their business.</p>
+                <div class="cta-buttons">
+                    <a href="/diagnose" class="btn btn-primary btn-lg">Try Free Diagnosis</a>
+                    <a href="/for-shops" class="btn btn-secondary btn-lg">Explore for Shops</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="/" class="logo">Fixology</a>
+                <p>The AI brain for phone and device repair. Built by technicians, for technicians.</p>
+            </div>
+            <div class="footer-column">
+                <h4>Product</h4>
+                <ul>
+                    <li><a href="/diagnose">Diagnose</a></li>
+                    <li><a href="/for-shops">For Shops</a></li>
+                    <li><a href="/pricing">Pricing</a></li>
+                    <li><a href="/partners">Partners</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="/learn">Learn</a></li>
+                    <li><a href="/about">About</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="/privacy">Privacy</a></li>
+                    <li><a href="/terms">Terms</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Connect</h4>
+                <ul>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">LinkedIn</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; 2025 Fixology. All rights reserved.</span>
+            <div class="footer-legal">
+                <a href="/privacy">Privacy Policy</a>
+                <a href="/terms">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // FAQ Accordion
+        document.querySelectorAll('.faq-question').forEach(button => {
+            button.addEventListener('click', () => {
+                const item = button.parentElement;
+                const isActive = item.classList.contains('active');
+                document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+                if (!isActive) item.classList.add('active');
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('.nav');
+            if (window.scrollY > 50) {
+                nav.style.background = 'rgba(7, 7, 10, 0.95)';
+            } else {
+                nav.style.background = 'rgba(7, 7, 10, 0.8)';
+            }
+        });
+    </script>
+</body>
+</html>
